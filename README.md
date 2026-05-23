@@ -1,11 +1,10 @@
 # O Algoritmo da Saúde Mental: Engenharia de Dados Ocupacionais contra a Epidemia de Burnout na Nova NR-1
 
-[![DIO Bootcamp](https://img.shields.io/badge/DIO-Bootcamp-orange.svg)](https://www.dio.me/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![GitHub repo size](https://img.shields.io/github/repo-size/User/miniguia-estudos-notebooklm.svg?color=blue)]()
+[![GitHub repo size](https://img.shields.io/github/repo-size/bernardinosilva1906-jpg/miniguia-estudos-notebooklm.svg?color=blue)]()
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)]()
 
-Este repositório foi desenvolvido como projeto final para o desafio de criação de um **Caderno Temático no NotebookLM** da plataforma [DIO (Digital Innovation One)](https://www.dio.me/). O projeto aborda a convergência entre a regulamentação de Saúde e Segurança do Trabalho (SST), especificamente a nova **Norma Regulamentadora nº 01 (NR-1)**, a saúde mental ocupacional e a engenharia de dados aplicada à prevenção ativa de riscos psicossociais.
+Este repositório documenta a criação do **Caderno Temático no NotebookLM** focado no estudo técnico e científico de saúde ocupacional. O projeto aborda a convergência entre a regulamentação de Saúde e Segurança do Trabalho (SST), especificamente a nova **Norma Regulamentadora nº 01 (NR-1)**, a saúde mental ocupacional e a engenharia de dados aplicada à prevenção ativa de riscos psicossociais.
 
 ---
 
@@ -109,7 +108,7 @@ Lidar com dados psicossociais sensíveis exige a segurança do conceito de *Priv
 
 ---
 
-## 🛠️ Prompts Reutilizáveis de Estudo (DIO)
+## 🛠️ Prompts Reutilizáveis de Estudo
 
 Para apoiar futuras revisões ou expandir o caderno temático, utilize os seguintes prompts estruturados:
 
@@ -126,7 +125,7 @@ Para apoiar futuras revisões ou expandir o caderno temático, utilize os seguin
 
 ---
 
-## 👥 Contribuintes e Agradecimentos
+## 👥 Autoria e Agradecimentos
 
-* **Autor**: [Seu Nome / Portfólio](https://github.com/seu-usuario)
-* **Agradecimentos**: À Digital Innovation One (DIO) e aos instrutores do Bootcamp pelo direcionamento prático do desafio.
+* **Autor**: [Bernardino Silva](https://github.com/bernardinosilva1906-jpg)
+* **Propósito**: Pesquisa científica e de engenharia de dados em Saúde e Segurança do Trabalho (SST) para o desenvolvimento do módulo psicossocial do Hub Prevencionista 4.0.
