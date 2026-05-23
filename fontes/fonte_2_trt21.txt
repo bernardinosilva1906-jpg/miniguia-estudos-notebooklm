@@ -1,0 +1,14 @@
+FONTE 2: Análise de Jurisprudência do TRT-21 (Nexo Causal do Burnout)
+-----------------------------------------------------------
+- Tribunal de Origem: Tribunal Regional do Trabalho da 21ª Região (TRT-21 - Rio Grande do Norte).
+- Amostra Temporal: Sentenças proferidas de janeiro de 2024 a setembro de 2025.
+- Estatísticas Processuais Levantadas:
+  * Total de sentenças analisadas em ações requerendo reconhecimento de Síndrome de Burnout: 19 sentenças.
+  * Sentenças Julgadas Procedentes (reconheceram o nexo causal): 26,3% (5 casos).
+  * Sentenças Julgadas Improcedentes (afastaram o nexo causal): 57,9% (11 casos).
+- Principais Fundamentações de Decisão:
+  * O Burnout foi classificado na CID-11 sob o código QD85 como um fenômeno estritamente ocupacional decorrente do estresse crônico no trabalho.
+  * O judiciário aplica cautela severa porque os transtornos mentais são de natureza multifatorial (envolvendo genética, histórico pessoal, contexto social e familiar).
+  * A mera alegação do trabalhador ou o desgaste geral não geram condenação civil automática. Exige-se perícia técnica médica e laudo pericial detalhado para estabelecer o nexo de causalidade ou concausalidade.
+  * A responsabilidade patronal civil baseia-se na responsabilidade subjetiva (culpa, dano e nexo), mas se move em direção à responsabilidade objetiva (teoria do risco - STF Tema 932) e à inversão do ônus da prova se a empresa não tiver dados e medições estatísticas preventivas de segurança psicológica em seu inventário de riscos (GRO/PGR).
+  * Quando o nexo é provado, as condenações impõem indenização por danos morais presumidos (in re ipsa), danos existenciais, danos materiais e estabilidade acidentária provisória de 12 meses (art. 118 da Lei 8.213/91).

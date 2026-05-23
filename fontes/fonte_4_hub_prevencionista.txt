@@ -1,0 +1,16 @@
+FONTE 4: Arquitetura e Motor do Hub Prevencionista 4.0
+-----------------------------------------------------------
+- Plataforma: Hub Prevencionista 4.0.
+- Stack de Tecnologia: React 18, TypeScript, Vite (Frontend); Supabase PostgreSQL (Banco de Dados e Back-end).
+- Algoritmo Psicossocial e Métricas de Karasek:
+  * Transposição digital das 21 questões psicométricas do instrumento FRP-Br.
+  * Mapeamento estatístico das macro dimensões: Demanda Psicológica, Controle do Trabalho e Suporte Social.
+  * Regra de negócio "Spec 05": Inversão matemática de escala para as respostas reversas de "Controle" a fim de neutralizar distorções e garantir cálculos puros.
+  * Validação das regras de negócio executada via testes automatizados (Bun e Vitest).
+  * Indicador de "Iso-Strain": Gerado quando há alta demanda, baixo controle e baixo suporte social acumulados.
+  * Se o Score Global Ponderado do setor ou grupo homogêneo atinge ou ultrapassa o índice limite de 3.5, a plataforma plota o perigo diretamente no inventário de riscos do PGR (NR-1) e do GRO de forma automatizada, eliminando a subjetividade da análise humana.
+- Segurança e Infraestrutura:
+  * Divisão física de DNS: institucional web (www.) e subdomínio transacional (app.).
+  * Row-Level Security (RLS) no Supabase PostgreSQL: Isolamento lógico de dados sensíveis por organização/empresa cliente.
+  * Edge Functions protegidas via autenticação com tokens JWT.
+  * IA Responsável: Uso de travas semânticas na IA Generativa para emitir documentos estritamente como "minuta preliminar" ou "estimativa de apoio", vedando a emissão de laudos autônomos sem validação e assinatura por profissional técnico do SESMT habilitado.

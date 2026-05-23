@@ -1,0 +1,15 @@
+FONTE 1: Dados do INSS e SmartLab (Macroeconomia Ocupacional)
+-----------------------------------------------------------
+- Órgão Emissor: Instituto Nacional do Seguro Social (INSS) & Observatório de Segurança e Saúde no Trabalho (SmartLab).
+- Ano de Referência: Dados acumulados de 2012 a 2024.
+- Principais Indicadores Mapeados:
+  * Auxílios Previdenciários (B31) por Transtornos Mentais: Mais de 461.000 concessões.
+  * Auxílios Acidentários (B91) por Transtornos Mentais: Cerca de 9.800 concessões vinculadas ao trabalho em 2024.
+  * Dias de trabalho perdidos no Brasil acumulados desde 2012 devido a licenças médicas psiquiátricas: 644 milhões de dias.
+  * CID Principais de Adoecimento Ocupacional Psíquico:
+    - CID F41 (Outros transtornos ansiosos): 3,78% dos adoecimentos totais.
+    - CID F32 (Episódios depressivos): 2,32% dos adoecimentos totais.
+    - CID F43 (Reações ao estresse grave e transtornos de adaptação): 2,25% dos adoecimentos totais.
+    - Total acumulado de CID Psíquico na amostragem geral de adoecimentos ocupacionais: 8,35% (ficando atrás apenas de dorsalgia).
+- Análise de Causa Raiz:
+  As práticas antigas de SST que focam apenas no autocuidado e na resiliência individual são ineficazes por ignorarem que a depressão e o esgotamento profissional (Burnout) decorrem diretamente do ritmo e sobrecarga dos processos organizacionais de trabalho.
