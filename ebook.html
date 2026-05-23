@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-book - O Algoritmo da Saúde Mental</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-paper: #FCFBF9;
+            --text-main: #1C1E21;
+            --text-muted: #5A5E66;
+            --accent-primary: #1A73E8;
+            --accent-dark: #0F52BA;
+            --border-color: #E2E4E8;
+            --sidebar-width: 320px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F2F5;
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Container do Livro */
+        .book-container {
+            width: 100%;
+            max-width: 820px;
+            background-color: var(--bg-paper);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            margin: 40px 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Capa do Livro */
+        .cover-page {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F172A 100%);
+            color: #FFFFFF;
+            min-height: 850px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 80px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(26, 115, 232, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+        }
+
+        .cover-header {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #38BDF8;
+            border-left: 2px solid #38BDF8;
+            padding-left: 12px;
+        }
+
+        .cover-body {
+            margin-top: auto;
+            margin-bottom: auto;
+            z-index: 1;
+        }
+
+        .cover-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #FFFFFF, #E2E8F0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cover-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 300;
+            line-height: 1.5;
+            color: #94A3B8;
+            max-width: 600px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+        }
+
+        .cover-footer {
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .cover-author {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        .cover-author span {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: #94A3B8;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 4px;
+        }
+
+        .cover-meta {
+            text-align: right;
+            font-size: 0.85rem;
+            color: #64748B;
+        }
+
+        /* Páginas de Conteúdo */
+        .page-content {
+            padding: 80px 80px;
+        }
+
+        /* Sumário / TOC */
+        .toc-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--text-main);
+            padding-bottom: 12px;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 24px;
+            font-size: 1.05rem;
+        }
+
+        .toc-item-title {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .toc-item-dots {
+            flex-grow: 1;
+            border-bottom: 1px dotted #B2B9C4;
+            margin: 0 12px;
+        }
+
+        .toc-item-page {
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* Estilo dos Capítulos */
+        .chapter {
+            margin-bottom: 80px;
+        }
+
+        .chapter-header {
+            margin-bottom: 32px;
+        }
+
+        .chapter-number {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent-primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .chapter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .chapter-body {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            line-height: 1.75;
+            color: var(--text-main);
+            text-align: justify;
+        }
+
+        .chapter-body p {
+            margin-bottom: 24px;
+            text-indent: 2em;
+        }
+
+        .chapter-body p:first-of-type {
+            text-indent: 0;
+        }
+
+        .chapter-body p:first-of-type::first-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            float: left;
+            line-height: 0.8;
+            padding-top: 4px;
+            padding-right: 8px;
+            font-weight: 700;
+            color: var(--accent-dark);
+        }
+
+        /* Tabelas e Blockquotes */
+        blockquote {
+            margin: 32px 0;
+            padding: 24px;
+            background-color: rgba(26, 115, 232, 0.03);
+            border-left: 4px solid var(--accent-primary);
+            border-radius: 4px;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        /* Código / Prompts */
+        pre {
+            background-color: #1E293B;
+            color: #E2E8F0;
+            padding: 24px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 32px 0;
+            border: 1px solid #334155;
+            white-space: pre-wrap;
+        }
+
+        /* Botão Flutuante de Impressão */
+        .print-btn {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background-color: var(--accent-primary);
+            color: #FFFFFF;
+            border: none;
+            padding: 16px 28px;
+            border-radius: 50px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 10px 25px rgba(26, 115, 232, 0.3);
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .print-btn:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(26, 115, 232, 0.4);
+        }
+
+        /* Regras de Impressão (PDF) */
+        @media print {
+            body {
+                background-color: #FFFFFF;
+                color: #000000;
+            }
+
+            .book-container {
+                max-width: 100%;
+                margin: 0;
+                box-shadow: none;
+                border: none;
+                border-radius: 0;
+            }
+
+            .cover-page {
+                min-height: 100vh;
+                padding: 60px;
+                page-break-after: always;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .page-content {
+                padding: 40px 40px;
+            }
+
+            .chapter {
+                page-break-before: always;
+                page-break-inside: avoid;
+            }
+
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botão de Ação -->
+    <button class="print-btn" onclick="window.print()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        Salvar como PDF / Imprimir
+    </button>
+
+    <div class="book-container">
+        
+        <!-- Capa -->
+        <div class="cover-page">
+            <div class="cover-header">DOSSIÊ SST 4.0</div>
+            
+            <div class="cover-body">
+                <h1 class="cover-title">O Algoritmo da<br>Saúde Mental</h1>
+                <p class="cover-subtitle">Engenharia de Dados Ocupacionais contra a Epidemia de Burnout na Nova NR-1</p>
+            </div>
+            
+            <div class="cover-footer">
+                <div class="cover-author">
+                    <span>Autor</span>
+                    Estudante DIO / Hub Prevencionista
+                </div>
+                <div class="cover-meta">
+                    Versão 1.0<br>Maio de 2026
+                </div>
+            </div>
+        </div>
+
+        <!-- Conteúdo do Livro -->
+        <div class="page-content">
+
+            <!-- Sumário -->
+            <div class="chapter" style="page-break-before: avoid;">
+                <h2 class="toc-title">Sumário</h2>
+                <ul class="toc-list">
+                    <li class="toc-item">
+                        <span class="toc-item-title">Capítulo 1: A Crise Macro Ocupacional</span>
+                        <span class="toc-item-dots"></span>
+                        <span class="toc-item-page">03</span>
+                    </li>
+                    <li class="toc-item">
+                        <span class="toc-item-title">Capítulo 2: A Anatomia Jurídica do Nexo Causal</span>
+                        <span class="toc-item-dots"></span>
+                        <span class="toc-item-page">05</span>
+                    </li>
+                    <li class="toc-item">
+                        <span class="toc-item-title">Capítulo 3: O Novo Manual de GRO da NR-1</span>
+                        <span class="toc-item-dots"></span>
+                        <span class="toc-item-page">07</span>
+                    </li>
+                    <li class="toc-item">
+                        <span class="toc-item-title">Capítulo 4: O Diferencial Técnico do Hub Prevencionista 4.0</span>
+                        <span class="toc-item-dots"></span>
+                        <span class="toc-item-page">09</span>
+                    </li>
+                    <li class="toc-item">
+                        <span class="toc-item-title">Capítulo 5: Infraestrutura, LGPD e Governança de Código</span>
+                        <span class="toc-item-dots"></span>
+                        <span class="toc-item-page">11</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Capítulo 1 -->
+            <div class="chapter">
+                <div class="chapter-header">
+                    <span class="chapter-number">Capítulo 1</span>
+                    <h2 class="chapter-title">A Crise Macro Ocupacional (INSS e SmartLab)</h2>
+                </div>
+                <div class="chapter-body">
+                    <p>O cenário da Saúde e Segurança do Trabalho (SST) no Brasil e no mundo enfrenta uma inflexão histórica e desafiadora. A nível global, a Organização Internacional do Trabalho (OIT) e a Organização Mundial de Saúde (OMS) estimam que, anualmente, 12 bilhões de dias de trabalho são perdidos em decorrência da depressão e da ansiedade, o que impõe à economia global um custo devastador de quase um trilhão de dólares. No Brasil, os indicadores macroeconômicos oficiais revelam uma "inconformidade oculta" de proporções alarmantes. Enquanto os esforços tradicionais de engenharia de segurança historicamente se concentraram na mitigação de riscos físicos, químicos e biológicos — cujos nexos causais são quantificáveis e visíveis —, os Transtornos Mentais e Comportamentais Relacionados ao Trabalho (TMRT) crescem de maneira exponencial.</p>
+                    <p>Os dados consolidados pelo Instituto Nacional do Seguro Social (INSS) e pelo Observatório de Segurança e Saúde no Trabalho (SmartLab) traduzem o peso dessa epidemia silenciosa. Apenas no ano de 2024, o INSS registrou um volume avassalador de concessões: foram mais de 461 mil auxílios previdenciários e cerca de 9,8 mil auxílios acidentários diretamente vinculados a transtornos mentais. O impacto econômico, social e operacional dessa crise é evidenciado por uma métrica impressionante: mais de 644 milhões de dias de trabalho perdidos acumulados no país desde 2012. Esse volume vertiginoso não representa apenas uma taxa de absenteísmo, mas atesta a degradação crônica da capacidade operacional do ecossistema produtivo.</p>
+                    <p>Analisando a estratificação das doenças, os números provam que o adoecimento mental ocupacional não é uma exceção, mas a regra da nova dinâmica de trabalho. Considerando os dados de 2022, os "Outros transtornos ansiosos" (CID F41) representaram 3,78% do total de adoecimentos, figurando em terceiro lugar no ranking geral. Quando somados aos "Episódios depressivos" (CID F32) e às "Reações ao estresse grave e transtornos de adaptação" (CID F43) — que representaram 2,32% e 2,25%, respectivamente —, os transtornos mentais atingiram a marca de 8,35% de todos os adoecimentos ocupacionais, perdendo unicamente para as queixas de dorsalgia. Entre esses quadros, destaca-se também a Síndrome de Burnout, classificada pela OMS no CID-11 como um fenômeno estritamente ocupacional.</p>
+                    <p>Diante deste cenário crítico, evidencia-se a falha crônica do mercado corporativo e das práticas tradicionais de SST. O erro basilar dessas abordagens reside na aplicação de ações puramente cosméticas e paliativas para responder à crise de saúde mental. Diante do aumento das queixas de esgotamento e de licenças médicas, as organizações frequentemente reagem implementando programas de bem-estar isolados, como palestras motivacionais, sessões de meditação guiada, distribuição de "selos de fachada" ou a disponibilização de vouchers para aplicativos de terapia individual.</p>
+                    <p>A ciência da medicina do trabalho demonstra que essas práticas falham miseravelmente porque insistem em tratar a saúde mental como uma questão de vulnerabilidade ou resiliência subjetiva individual. Argumenta-se erroneamente que a solução é atuar sobre os indivíduos, exigindo que se tornem mais "resilientes" para suportar o ambiente em que estão inseridos. Embora recursos de bem-estar e autocuidado tenham o seu valor de apoio, a literatura técnica enfatiza que eles serão sempre insuficientes se não houver uma ação corretiva direta nas condições e no desenho do trabalho. A questão da subjetividade não pode continuar sendo utilizada como um empecilho conveniente para evitar a identificação dos verdadeiros fatores causadores do sofrimento mental nos ambientes corporativos.</p>
+                </div>
+            </div>
+
+            <!-- Capítulo 2 -->
+            <div class="chapter">
+                <div class="chapter-header">
+                    <span class="chapter-number">Capítulo 2</span>
+                    <h2 class="chapter-title">A Anatomia Jurídica do Nexo Causal (MPT e Jurisprudências)</h2>
+                </div>
+                <div class="chapter-body">
+                    <p>A negligência das organizações em gerenciar os fatores organizacionais e psicossociais migrou definitivamente dos corredores corporativos para a esfera judicial, convertendo-se em um dos mais críticos e onerosos passivos trabalhistas da atualidade. Com a consolidação da Síndrome de Burnout como um fenômeno estritamente ocupacional (código QD85 na CID-11) pela Organização Mundial da Saúde, a proteção à saúde mental deixou de ser uma mera liberalidade do empregador para se tornar uma exigência probatória rigorosa nos tribunais.</p>
+                    <p>A anatomia jurídica da responsabilização civil patronal revela, inicialmente, um cenário de alta complexidade probatória. Uma análise detalhada das decisões de 1º grau do Tribunal Regional do Trabalho da 21ª Região (TRT-21), proferidas entre janeiro de 2024 e setembro de 2025, demonstra a extrema cautela do judiciário diante da subjetividade inerente aos transtornos mentais. Em um universo de 19 sentenças avaliadas, apenas 26,3% (5 casos) julgaram procedentes os pedidos de reconhecimento do Burnout como doença ocupacional, enquanto 57,9% (11 sentenças) afastaram o nexo de causalidade.</p>
+                    <p>O principal argumento para a improcedência das ações fundamenta-se na natureza multifatorial do adoecimento psíquico, que frequentemente envolve o cruzamento de variáveis biológicas, genéticas, sociais e extralaborais. Para o judiciário, a simples alegação do trabalhador de que vivencia estresse, ou a mera existência abstrata de fatores de risco no ambiente, não são suficientes para fundamentar uma condenação civil. A caracterização de uma "mesopatia atípica" — como é classificado o esgotamento profissional — exige um conjunto probatório técnico, multidisciplinar e robusto, tornando o laudo pericial o elemento processual indispensável para a materialização do nexo causal ou concausal.</p>
+                    <p>Contudo, a dificuldade probatória imposta ao trabalhador não serve de escudo definitivo para o empregador. A regra geral do ordenamento jurídico brasileiro (artigos 186 e 927 do Código Civil, e art. 7º, XXVIII, da Constituição Federal) determina a aplicação da responsabilidade civil subjetiva, que exige a comprovação do dano, do nexo causal e da culpa patronal (por negligência, imprudência ou imperícia). Ocorre que a Constituição Federal também impõe às corporações o dever inegociável de garantir a redução dos riscos inerentes ao trabalho (Art. 7º, XXII) e a manutenção de um meio ambiente ecologicamente equilibrado (Art. 225), o que abrange integralmente a saúde psíquica. Falhar neste dever configura omissão ilícita.</p>
+                    <p>Diante do adoecimento crônico nas corporações, os tribunais têm promovido uma evolução hermenêutica punitiva, deslocando-se da responsabilidade subjetiva para a aplicação da teoria do risco (responsabilidade objetiva) em casos específicos. Essa virada ocorre, por exemplo, quando se comprova que o empregador mantém, de forma estrutural, uma organização produtiva marcada pelo descumprimento reiterado de normas de saúde e segurança. Em sintonia com o Supremo Tribunal Federal (STF - Tema 932), entende-se que determinadas dinâmicas de trabalho expõem o indivíduo a um risco acentuado, justificando a responsabilização independente de dolo ou culpa.</p>
+                </div>
+            </div>
+
+            <!-- Capítulo 3 -->
+            <div class="chapter">
+                <div class="chapter-header">
+                    <span class="chapter-number">Capítulo 3</span>
+                    <h2 class="chapter-title">O Novo Manual de GRO da NR-1</h2>
+                </div>
+                <div class="chapter-body">
+                    <p>A resposta do Ministério do Trabalho e Emprego (MTE) à crise psíquica foi uma virada de chave regulatória sem precedentes. A publicação da Portaria nº 1.419/2024 alterou o capítulo 1.5 da NR-1, tornando expressa e obrigatória a inclusão dos fatores de riscos psicossociais relacionados ao trabalho no Gerenciamento de Riscos Ocupacionais (GRO) e no inventário do PGR, com vigência a partir de maio de 2025. A nova diretriz exige a avaliação de riscos coletivos ligados à gestão e organização do trabalho (como assédio, sobrecarga, falta de suporte e baixa autonomia) em conjunto com a NR-17 (Ergonomia).</p>
+                    <p>Esta alteração profunda impõe que todas as organizações avaliem e controlem perigos organizacionais de forma sistêmica, integrada ao inventário de riscos do Programa de Gerenciamento de Riscos (PGR). A avaliação corporativa não deve buscar identificar sintomas individuais ou realizar medições de sinais biológicos nos trabalhadores, mas sim mapear rigorosamente as exigências da atividade de trabalho, os estressores ambientais e a eficácia das medidas de prevenção implementadas na fonte.</p>
+                    <p>Nesse cenário de reestruturação técnica, a fiscalização e o MPT rejeitam terminantemente a adoção de "selos de fachada" ou ações meramente cosméticas que busquem atestar conformidade sem alterar a base produtiva. Uma das principais críticas recai sobre legislações recentes, como a Lei nº 14.831, de 27 de março de 2024, que instituiu o Certificado Empresa Promotora da Saúde Mental. Para o Ministério Público, tais certificações possuem frequentemente objetivos mercadológicos e tentam simplificar um problema estrutural profundamente complexo. A concessão de selos permite, de forma perigosa, que empresas com ambientes de trabalho estruturalmente adoecedores obtenham uma chancela de regularidade, atuando como um artifício para mascarar problemas organizacionais crônicos.</p>
+                </div>
+            </div>
+
+            <!-- Capítulo 4 -->
+            <div class="chapter">
+                <div class="chapter-header">
+                    <span class="chapter-number">Capítulo 4</span>
+                    <h2 class="chapter-title">O Diferencial Técnico do Hub Prevencionista 4.0</h2>
+                </div>
+                <div class="chapter-body">
+                    <p>Para atender à complexidade exigida pela nova NR-1, o Hub Prevencionista 4.0 foi desenhado como um motor de engenharia de dados focado no módulo de "Riscos Psicossociais", garantindo a rastreabilidade documental e evidências preventivas integradas ao PGR e PCMSO. Construído com tecnologias modernas como React 18, TypeScript, Vite e banco de dados Supabase PostgreSQL, a plataforma transcende a gestão tradicional.</p>
+                    <p>O grande diferencial do produto está na matemática meticulosa de seu motor de processamento. A plataforma realiza a transposição digital das 21 variáveis estatísticas do questionário FRP-Br, fundamentadas nas dimensões do modelo de Demanda-Controle de Karasek: Demanda Psicológica, Controle do Trabalho e Suporte Social. Através de testes estatísticos automatizados, o sistema executa cálculos cirúrgicos, aplicando a lógica matemática da Spec 05, que realiza a inversão inteligente das respostas ligadas à dimensão de "Controle" para afastar distorções algorítmicas no score final do trabalhador.</p>
+                    <p>Quando o cruzamento desses dados operacionais detecta uma configuração de alto risco — caracterizada pelo quadrante crítico de Iso-Strain (justaposição de alta demanda, baixo controle e baixo suporte social) —, o Hub Prevencionista 4.0 processa o alerta caso o Score Global Ponderado da amostra atinja ou supere o limite de risco de 3.5. O sistema plota esse fator ocupacional de forma 100% automatizada diretamente na matriz de inventário de riscos do PGR (NR-1), estruturando a base operacional para planos de ação, eliminando inteiramente o "achômetro".</p>
+                </div>
+            </div>
+
+            <!-- Capítulo 5 -->
+            <div class="chapter">
+                <div class="chapter-header">
+                    <span class="chapter-number">Capítulo 5</span>
+                    <h2 class="chapter-title">Infraestrutura, LGPD e Governança de Código</h2>
+                </div>
+                <div class="chapter-body">
+                    <p>A coleta de dados psicossociais esbarra no mais alto nível de criticidade da LGPD. Para os diretores de TI, o Hub Prevencionista 4.0 oferece uma arquitetura blindada baseada no princípio de Security by Design. O isolamento físico de rede é o primeiro pilar: o portal institucional web (www.) é completamente separado do ambiente transacional e de produção (app.) em instâncias de DNS distintas (ex: https://www.hubprevencionista40.com.br e https://app.hubprevencionista40.com.br).</p>
+                    <p>A proteção dos dados sensíveis dos trabalhadores ocorre a nível de banco de dados por meio da tecnologia Supabase PostgreSQL com Row-Level Security (RLS) estrito, o que garante o isolamento de dados por tenant (organização) e papel, impedindo o vazamento de informações entre empresas clientes. Nenhuma chave de banco é exposta no frontend; toda a comunicação com o servidor passa por Edge Functions, exigindo a autenticação obrigatória via tokens JWT.</p>
+                    <p>Por fim, o ecossistema segue uma rigorosa política semântica de Governança de IA Responsável. A inteligência artificial atua exclusivamente como copiloto de apoio técnico, gerando textos identificados obrigatoriamente como "minuta de apoio" ou "estimativa", em linguagem técnica conservadora. Em observância à responsabilidade legal e médica do SESMT, o algoritmo possui travas absolutas que o impedem de emitir laudos definitivos; toda a geração documental na plataforma impõe a validação humana obrigatória por um profissional habilitado.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
